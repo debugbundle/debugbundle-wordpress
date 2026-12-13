@@ -33,6 +33,7 @@ class WP_Theme
 }
 
 function add_action(string $hook, callable $callback, int $priority = 10, int $accepted_args = 1): bool { return true; }
+function remove_action(string $hook, callable $callback, int $priority = 10): bool { return true; }
 function register_rest_route(string $namespace, string $route, array $args): bool { return true; }
 function register_activation_hook(string $file, callable $callback): bool { return true; }
 function register_deactivation_hook(string $file, callable $callback): bool { return true; }

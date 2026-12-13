@@ -5,6 +5,7 @@ parameters:
     - tests
   bootstrapFiles:
     - stubs/wordpress.php
+    - stubs/optional-security.php
   scanFiles:
     - stubs/wordpress.php
     - scripts/wordpress-health.php

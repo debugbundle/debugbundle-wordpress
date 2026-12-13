@@ -1,13 +1,13 @@
 # DebugBundle WordPress Plugin
 
-Patch 2.1.4 protects invitation and organisation-transfer credentials in captured text while preserving public APIs and event schemas. Upgrade the DebugBundle distribution to adopt the protection.
+Version 2.3.0 bundles PHP SDK 2.3.0 and Browser SDK 3.4.0. It adds optional failed sign-in reporting and protects security credentials in telemetry.
 
 WordPress plugin for DebugBundle.
 
 Version 2.1.0 evidence is documented in [MIGRATION-2.1.md](MIGRATION-2.1.md), including explicit recovery, capability negotiation and compatible spool retries.
 
 ![CI](https://img.shields.io/github/actions/workflow/status/debugbundle/debugbundle-wordpress/ci.yml?branch=main&label=ci)
-![Version](https://img.shields.io/badge/version-2.1.4-blue)
+![Version](https://img.shields.io/badge/version-2.3.0-blue)
 ![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
 
 Use this plugin to capture backend PHP/WordPress incidents and user-facing browser incidents from a WordPress site. Browser events are sent through a same-origin WordPress REST relay so the DebugBundle project token stays server-side.
@@ -155,7 +155,7 @@ For PHP 8.6, also set `WORDPRESS_SMOKE_IMAGE=wordpress:php8.6-apache` and
 installs locked development dependencies, run the unit and static-analysis suite
 on that runtime with `make verify-runtime-docker PHP_RUNTIME_IMAGE=wordpress:cli-php8.6`.
 To qualify an existing release ZIP, place it and its matching checksum in `.dist/`
-and set `DEBUGBUNDLE_USE_ASSEMBLED_ARTIFACT=1 VERSION=2.2.0`; no source overlay is
+and set `DEBUGBUNDLE_USE_ASSEMBLED_ARTIFACT=1 VERSION=2.3.0`; no source overlay is
 permitted in that mode. See [the compatibility record](https://github.com/debugbundle/debugbundle-wordpress/blob/main/WORDPRESS-7.2-COMPATIBILITY.md).
 
 For local evidence qualification, first qualify the exact ZIP, then run
@@ -260,3 +260,15 @@ WordPress sites are not changed by preparing or publishing that plugin.
 ### Internal SDK diagnostics
 
 Internal plugin diagnostics stay in the existing local admin status transients, with the same seven-day TTL. They apply mandatory sanitisation and the native capture WordPress/WooCommerce nonce fields before a 500-byte UTF-8 limit; detail over 4 KiB is withheld. Existing diagnostics from earlier versions receive the same read protection without rewriting stored data. Failed reads return an empty status. Failed or recursive diagnostic storage is best effort and cannot escape an SDK error handler. The plugin adds no separate maintainer-reporting request. Its PHP request-end delivery exception and normal configured ingestion/configuration/relay behaviour remain as documented.
+
+## Server security decisions
+
+[Application Security](https://debugbundle.com/docs/application-security/) checks eligible request events automatically and routes qualifying medium, high, and critical findings through your existing project alert rules. This requires no new SDK call or source secret. To add backend decisions, check that your installed SDK provides the security helper below and create a server source under **Project → Security**. For identity-free framework decisions or anonymous failed sign-ins only, call `DebugBundleWp\Plugin::security()` with no arguments.
+
+Use `frameworkDecision(action)` on the server security helper for a final `sign_in_failed`, `access_denied`, `account_locked` or `csrf_rejected` decision without an identity. Report each decision once. Do not infer identity or lockouts from an HTTP status.
+
+Register `$stop = DebugBundleWp\Plugin::monitorLoginFailures($client, $enqueue)` once on the server after loading the matching PHP SDK. This binds `wp_login_failed` with zero accepted arguments. Your nonblocking enqueue callback receives only a JSON body. When registration succeeds, call `$stop()` to detach. An unavailable or duplicate binding returns `null`. Never put source credentials in WordPress options or browser configuration.
+
+Create a server encoder with `DebugBundleWp\Plugin::security(referenceKeyHex, version, tenant)`. Use an independent random 32-byte key encoded as lowercase hex, a positive integer version and a tenant namespace. Its methods `signInFailed(accountRef)`, `accessDenied(actorRef, action)` and `credentialRevokedUse(credentialRef)` return a single-event JSON request body for a trusted background queue. Skip an absent or empty result. The encoder performs no network I/O. Have your worker POST the unchanged body to the HTTPS API path `/v1/security/events` with the separate source bearer secret from **Project → Security**. Check every indexed receipt, including on HTTP 202. Preserve the body and event ID on a bounded retry. The factory returns null when the bundled PHP SDK lacks this feature. Never put secrets in WordPress options or browser configuration.
+
+Use only opaque internal record IDs after an authoritative backend decision. Supported privileged actions are `data_export`, `role_change` and `api_key_create`. Never pass a credential, submitted username, email or IP address. A revoked credential must already have been recognised by the verifier. Instrument each decision once.

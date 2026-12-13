@@ -136,6 +136,19 @@ if (!function_exists('apply_filters')) {
 	}
 }
 
+if (!function_exists('remove_action')) {
+    function remove_action(string $hook, callable $callback, int $priority = 10): bool
+    {
+        foreach ($GLOBALS['debugbundle_wp_test_actions'][$hook][$priority] ?? [] as $key => $registered) {
+            if ($registered === $callback) {
+                unset($GLOBALS['debugbundle_wp_test_actions'][$hook][$priority][$key]);
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
 if (!function_exists('do_action')) {
 	function do_action(string $hook, mixed ...$args): void
 	{

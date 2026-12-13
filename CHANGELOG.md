@@ -6,6 +6,10 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-13
+
+- Add optional failed sign-in reporting through the WordPress login hook. Bundle PHP SDK 2.3.0 and Browser SDK 3.4.0 to protect security credentials in telemetry.
+
 ## [2.2.0] - 2026-11-25
 
 - Bundle published PHP SDK 2.2.0 and Browser SDK 3.3.0. Exact-key redaction preserves validated protocol fields and still removes sensitive application data.

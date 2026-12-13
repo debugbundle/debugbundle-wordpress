@@ -14,6 +14,66 @@ final class Plugin
 
     private static ?self $instance = null;
 
+    /** Server decisions only. Never expose the reference key through WordPress options or browser configuration. */
+    public static function security(#[\SensitiveParameter] ?string $key = null, ?int $version = null, ?string $tenant = null): ?\DebugBundle\SecurityEvents
+    {
+        try {
+            // Separate Composer loaders can expose the encoder alongside an older PHP facade.
+            if (!class_exists(\DebugBundle\SecurityEvents::class)
+                || !method_exists(\DebugBundle\DebugBundle::class, 'security')) {
+                return null;
+            }
+            return \DebugBundle\DebugBundle::security($key, $version, $tenant);
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    private static ?\Closure $loginFailure = null;
+
+    /** @param callable(string): void $enqueue */
+    public static function monitorLoginFailures(\DebugBundle\SecurityEvents $client, callable $enqueue): ?\Closure
+    {
+        if (self::$loginFailure !== null
+            || !method_exists($client, 'frameworkDecision')
+            || (method_exists($client, 'isReady') && !$client->isReady())) {
+            return null;
+        }
+        // WordPress supplies a username and error. Register with zero accepted arguments.
+        $active = true;
+        $listener = static function () use (&$active, $client, $enqueue): void {
+            if (!$active) {
+                return;
+            }
+            try {
+                $body = $client->frameworkDecision('sign_in_failed');
+                if ($body !== null) {
+                    $enqueue($body);
+                }
+            } catch (\Throwable) {
+                // Keep queue failures out of the host authentication flow.
+            }
+        };
+        try {
+            \add_action('wp_login_failed', $listener, 10, 0);
+            self::$loginFailure = $listener;
+        } catch (\Throwable) {
+            return null;
+        }
+        return static function () use (&$active, $listener): void {
+            if (!$active) {
+                return;
+            }
+            $active = false;
+            self::$loginFailure = null;
+            try {
+                \remove_action('wp_login_failed', $listener, 10);
+            } catch (\Throwable) {
+                // The inactive listener cannot send further events.
+            }
+        };
+    }
+
     private readonly Settings $settings;
     private readonly AdminPage $adminPage;
     private readonly BrowserAssets $browserAssets;
