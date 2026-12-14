@@ -6,6 +6,10 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-14
+
+- Bundle PHP SDK 2.3.1 and Browser SDK 3.5.0 to improve noise filtering for routine 4xx responses, extension/third-party noise, and unactionable browser telemetry.
+
 ## [2.3.0] - 2026-12-13
 
 - Add optional failed sign-in reporting through the WordPress login hook. Bundle PHP SDK 2.3.0 and Browser SDK 3.4.0 to protect security credentials in telemetry.

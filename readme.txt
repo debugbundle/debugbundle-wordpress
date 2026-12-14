@@ -3,7 +3,7 @@ Contributors: owenfar, debugbundle
 Tags: debugging, error-tracking, monitoring, ai, observability
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -102,6 +102,9 @@ No. The plugin requires a saved project token before it can forward backend or b
 Yes for normal WordPress sites. The plugin vendors the PHP SDK, bundles the browser SDK, and registers the WordPress REST browser relay for you.
 
 == Changelog ==
+
+= 2.3.1 =
+* Bundle PHP SDK 2.3.1 and Browser SDK 3.5.0 to improve noise filtering for routine 4xx responses, extension/third-party noise, and unactionable browser telemetry.
 
 = 2.3.0 =
 * Add optional failed sign-in reporting through the WordPress login hook. Bundle PHP SDK 2.3.0 and Browser SDK 3.4.0 to protect security credentials in telemetry.

@@ -325,7 +325,7 @@
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/browser-stack.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/browser-stack.js
   function sanitizeBrowserStack(stack) {
     return stack.replace(/https?:\/\/[^\s]+/gi, (source) => {
       var _a5, _b, _c, _d;
@@ -20354,7 +20354,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return _coercedDate(ZodDate, params);
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/analytics.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/analytics.js
   var ANALYTICS_EVENT_SCHEMA_VERSION = "2026-07-analytics-01";
   var ANALYTICS_BUNDLE_SCHEMA_VERSION = "analytics_bundle.v1";
   var MAX_ANALYTICS_CUSTOM_DIMENSIONS_PER_EVENT = 8;
@@ -20836,7 +20836,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return /https?:\/\//i.test(value) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || /\bBearer\s+[A-Za-z0-9._~+/=-]+/i.test(value) || /\b(?:token|password|secret|api_key)=/i.test(value);
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/analytics-query.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/analytics-query.js
   var DEFAULT_LAST_MS = 7 * 24 * 60 * 60 * 1e3;
   var MAX_LAST_MS = 370 * 24 * 60 * 60 * 1e3;
   var AnalyticsMetricsQuerySchema = external_exports.object({
@@ -20862,7 +20862,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     limit: external_exports.coerce.number().int().min(1).max(100).optional().default(10)
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/analytics-filter-options.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/analytics-filter-options.js
   function optionSet(schema) {
     return external_exports.object({
       values: external_exports.array(schema).max(100),
@@ -20903,7 +20903,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }).strict()).max(8)
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/access-control.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/access-control.js
   var OrganizationRoleSchema = external_exports.enum(["owner", "admin", "member"]);
   var ProjectRoleSchema = external_exports.enum(["owner", "admin", "member", "viewer"]);
   var ProjectMemberRoleSchema = external_exports.enum(["admin", "member", "viewer"]);
@@ -20949,7 +20949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       context.addIssue({ code: "custom", message: "project_scope_limit_exceeded" });
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/organization.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/organization.js
   var projectIds2 = external_exports.array(external_exports.uuid()).max(100).refine((ids) => new Set(ids).size === ids.length, "duplicate_projects");
   var OrganizationInviteBodySchema = external_exports.object({
     email: external_exports.email().max(320),
@@ -20993,7 +20993,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     created_at: external_exports.string()
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/project-services.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/project-services.js
   var ServiceDefinitionNameSchema = external_exports.string().min(1).max(120).regex(/^[^\u0000-\u001f\u007f]+$/).refine((value) => value.length === value.trim().length && value.trim().length > 0);
   var RepositoryUrlSchema = external_exports.string().max(2e3).refine((value) => value === value.trim() && !/[\u0000-\u0020\u007f]/.test(value)).refine((value) => {
     try {
@@ -21044,12 +21044,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     next_cursor: external_exports.string().guid().nullable()
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/canonical-text-order.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/canonical-text-order.js
   function compareCanonicalText(left, right) {
     return left < right ? -1 : left > right ? 1 : 0;
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/project-consolidation.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/project-consolidation.js
   var projectIdentity = external_exports.string().guid().transform((value) => value.toLowerCase());
   var ProjectServiceMappingSchema = external_exports.object({
     source_project_id: projectIdentity,
@@ -21154,7 +21154,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     external_exports.object({ idempotency_key: ProjectMergeApplySchema.shape.idempotency_key }).strict()
   ]);
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/evidence-bounds.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/evidence-bounds.js
   function utf8ByteLength(value, maxBytes) {
     if (value.length > maxBytes)
       return null;
@@ -21195,7 +21195,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return external_exports.string().max(maxBytes).refine((value) => withinUtf8Budget(value, maxBytes), "Evidence string exceeds its UTF-8 byte budget");
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/exception-evidence.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/exception-evidence.js
   var EXCEPTION_EVIDENCE_LIMITS = {
     nodes: 8,
     depth: 4,
@@ -21319,7 +21319,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/diagnostic-context.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/diagnostic-context.js
   var EvidenceReferenceIdSchema = external_exports.string().guid().refine((value) => {
     var _a5;
     return value[14] === "4" && /^[89ab]$/i.test((_a5 = value[19]) != null ? _a5 : "");
@@ -21415,7 +21415,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     limit_ms: external_exports.number().finite().nonnegative().nullable()
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/event-envelope.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/event-envelope.js
   var EVENT_INGESTION_MAX_BODY_BYTES = 256 * 1024;
   var EVENT_ENVELOPE_MAX_WIRE_BYTES = EVENT_INGESTION_MAX_BODY_BYTES - 13;
   function createUuidV4() {
@@ -21535,7 +21535,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     touch_capable: external_exports.boolean().nullable(),
     language: external_exports.string().nullable(),
     connection_type: external_exports.string().nullable(),
-    color_scheme_preference: external_exports.enum(["light", "dark", "no-preference"]).nullable()
+    color_scheme_preference: external_exports.enum(["light", "dark", "no-preference"]).nullable(),
+    automated: external_exports.boolean().optional()
   };
   var MobileDeviceInfoSchema = external_exports.object({
     ...ClientDeviceInfoFields,
@@ -21826,7 +21827,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return EventEnvelopeSchema.parse(candidate);
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/browser-resource-routes.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/browser-resource-routes.js
   var BrowserResourceRoutesSchema = external_exports.object({
     items: external_exports.array(external_exports.object({ route: external_exports.string().max(1024), occurrences: external_exports.number().int().positive() })).max(20),
     recorded_occurrences: external_exports.number().int().nonnegative(),
@@ -21835,7 +21836,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     coverage: external_exports.enum(["occurrence_metadata", "retained_samples"])
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/browser-resource-context.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/browser-resource-context.js
   var BrowserResourceContextSchema = external_exports.object({
     version: external_exports.literal(1),
     host: external_exports.string().max(255).nullable(),
@@ -21871,7 +21872,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     })).max(10).optional()
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/bundle-evidence.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/bundle-evidence.js
   var EvidenceAvailabilitySchema = external_exports.enum([
     "observed",
     "unknown",
@@ -21915,7 +21916,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     items: external_exports.array(external_exports.object({ source_event_id: external_exports.string().guid(), observation: ResourceObservationSchema }).strict()).max(10)
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/evidence-interpretation.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/evidence-interpretation.js
   var EvidenceInterpretationSchema = external_exports.object({
     version: external_exports.literal(1),
     status: external_exports.enum(["unavailable", "legacy", "partial", "observed"]),
@@ -21954,7 +21955,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     next_evidence: external_exports.array(external_exports.string().max(512)).max(6)
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/evidence-capabilities.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/evidence-capabilities.js
   var EvidenceCapabilityValues = [
     "exception_evidence_v1",
     "resource_observations_v1",
@@ -21966,7 +21967,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     features: external_exports.array(external_exports.enum(EvidenceCapabilityValues)).max(EvidenceCapabilityValues.length)
   }).strict().refine((value) => new Set(value.features).size === value.features.length, "Evidence capabilities must be unique");
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/evidence-emission.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/evidence-emission.js
   function descriptor(value) {
     const parsed = EvidenceCapabilitiesSchema.safeParse(value);
     return {
@@ -22035,7 +22036,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return result;
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/ingestion-wire.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/ingestion-wire.js
   function fitEventToIngestionWire(event) {
     var _a5, _b;
     const fits = (candidate) => withinUtf8Budget(JSON.stringify(candidate), EVENT_ENVELOPE_MAX_WIRE_BYTES);
@@ -22061,7 +22062,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/diagnostic-capture-budget.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/diagnostic-capture-budget.js
   var MAX_BYTES = 64 * 1024;
   var MAX_FAILURES = 50;
   var WINDOW_MS = 5 * 60 * 1e3;
@@ -22247,7 +22248,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/stack-frames.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/stack-frames.js
   function coordinate(value) {
     if (value === void 0)
       return null;
@@ -22334,13 +22335,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/smart-report-limits.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/smart-report-limits.js
   var BUSINESS_SMART_REPORT_RUNS_PER_MONTH = 40;
   var BUSINESS_SMART_REPORT_DEFINITIONS = 5;
   var MAX_SMART_REPORT_PROJECTS = 10;
   var MAX_SMART_REPORT_RECIPIENTS = 10;
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/tier-capabilities.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/tier-capabilities.js
   var NO_SMART_REPORT_CAPABILITIES = {
     smart_reports: false,
     monthly_smart_report_generations: 0,
@@ -22478,7 +22479,51 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/capture-policy.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/noise-shield-schemas.js
+  var NOISE_SHIELD_KEYS = [
+    "filter_bots_and_crawlers",
+    "filter_browser_extensions",
+    "filter_opaque_script_errors",
+    "filter_browser_quirks_and_legacy",
+    "smart_resource_filtering",
+    "demote_rate_limit_429"
+  ];
+  var NoiseShieldKeySchema = external_exports.enum(NOISE_SHIELD_KEYS);
+  var NoiseShieldOutcomeValues = ["dropped", "demoted", "thresholded"];
+  var NoiseShieldOutcomeSchema = external_exports.enum(NoiseShieldOutcomeValues);
+  var NoiseShieldSettingsSchema = external_exports.object({
+    filter_bots_and_crawlers: external_exports.boolean(),
+    filter_browser_extensions: external_exports.boolean(),
+    filter_opaque_script_errors: external_exports.boolean(),
+    filter_browser_quirks_and_legacy: external_exports.boolean(),
+    smart_resource_filtering: external_exports.boolean(),
+    demote_rate_limit_429: external_exports.boolean()
+  });
+  var NoiseShieldOverridesSchema = external_exports.object({
+    filter_bots_and_crawlers: external_exports.boolean().nullable().optional(),
+    filter_browser_extensions: external_exports.boolean().nullable().optional(),
+    filter_opaque_script_errors: external_exports.boolean().nullable().optional(),
+    filter_browser_quirks_and_legacy: external_exports.boolean().nullable().optional(),
+    smart_resource_filtering: external_exports.boolean().nullable().optional(),
+    demote_rate_limit_429: external_exports.boolean().nullable().optional()
+  }).strict();
+  var NoiseShieldStatItemSchema = external_exports.object({
+    shield_key: NoiseShieldKeySchema,
+    outcome: NoiseShieldOutcomeSchema,
+    event_count: external_exports.number().int().nonnegative(),
+    last_sample_title: external_exports.string().nullable(),
+    last_matched_at: external_exports.string().datetime().nullable()
+  });
+  var NoiseShieldStatsSummarySchema = external_exports.object({
+    window_days: external_exports.number().int().positive(),
+    total_filtered: external_exports.number().int().nonnegative(),
+    dropped_count: external_exports.number().int().nonnegative(),
+    demoted_count: external_exports.number().int().nonnegative(),
+    thresholded_count: external_exports.number().int().nonnegative(),
+    by_shield: external_exports.array(NoiseShieldStatItemSchema)
+  });
+
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/capture-policy.js
   var EventClassValues = [
     "incident_signal",
     "context_signal",
@@ -22566,7 +22611,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     capture_probe_events: CaptureProbeEventsSchema,
     capture_diagnostic_context: external_exports.boolean().optional(),
     immediate_client_error_statuses: ImmediateClientErrorStatusesSchema,
-    immediate_client_error_path_rules: ImmediateClientErrorPathRulesSchema.default([])
+    immediate_client_error_path_rules: ImmediateClientErrorPathRulesSchema.default([]),
+    noise_shield: NoiseShieldSettingsSchema.optional()
   });
   var CapturePolicyOverridesSchema = external_exports.object({
     capture_logs: CaptureLogsSchema.nullable(),
@@ -22575,12 +22621,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     capture_probe_events: CaptureProbeEventsSchema.nullable(),
     capture_diagnostic_context: external_exports.boolean().nullable().optional(),
     immediate_client_error_statuses: ImmediateClientErrorStatusesSchema.nullable(),
-    immediate_client_error_path_rules: ImmediateClientErrorPathRulesSchema.nullable().default(null)
+    immediate_client_error_path_rules: ImmediateClientErrorPathRulesSchema.nullable().default(null),
+    noise_shield: NoiseShieldOverridesSchema.nullable().optional()
   });
   var CapturePolicyResponseSchema = external_exports.object({
     access_mode: external_exports.enum(["manage", "preview"]),
     policy: ResolvedCapturePolicySchema,
-    overrides: CapturePolicyOverridesSchema
+    overrides: CapturePolicyOverridesSchema,
+    noise_shield_stats: NoiseShieldStatsSummarySchema.optional()
   });
   var CapturePolicySchema = external_exports.object({
     project_id: external_exports.string().guid(),
@@ -22592,6 +22640,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     capture_diagnostic_context: external_exports.boolean().nullable().optional(),
     immediate_client_error_statuses: ImmediateClientErrorStatusesSchema.nullable(),
     immediate_client_error_path_rules: ImmediateClientErrorPathRulesSchema.nullable().default(null),
+    noise_shield: NoiseShieldOverridesSchema.nullable().optional(),
     updated_at: external_exports.string().datetime()
   });
   var CapturePolicyUpdateSchema = external_exports.object({
@@ -22602,7 +22651,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     capture_probe_events: CaptureProbeEventsSchema.nullable().optional(),
     capture_diagnostic_context: external_exports.boolean().nullable().optional(),
     immediate_client_error_statuses: ImmediateClientErrorStatusesSchema.nullable().optional(),
-    immediate_client_error_path_rules: ImmediateClientErrorPathRulesSchema.nullable().optional()
+    immediate_client_error_path_rules: ImmediateClientErrorPathRulesSchema.nullable().optional(),
+    noise_shield: NoiseShieldOverridesSchema.nullable().optional()
   });
   var PRESET_DEFAULTS = {
     minimal: {
@@ -22636,7 +22686,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     409
   ]);
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/capture-rule-schemas.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/capture-rule-schemas.js
   var CAPTURE_RULE_EVENT_TYPES = [
     "backend_exception",
     "request_event",
@@ -22669,6 +22719,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var CaptureRuleSampleEventClassSchema = external_exports.enum(CaptureRuleSampleEventClassValues);
   var CaptureRuleThresholdGroupByValues = ["resource", "fingerprint"];
   var CaptureRuleThresholdGroupBySchema = external_exports.enum(CaptureRuleThresholdGroupByValues);
+  var CaptureRuleThresholdCountModeValues = ["events", "distinct_sessions"];
+  var CaptureRuleThresholdCountModeSchema = external_exports.enum(CaptureRuleThresholdCountModeValues);
   var CaptureRuleRuntimeSchema = external_exports.enum(CAPTURE_RULE_RUNTIME_VALUES);
   var CaptureRuleEventTypeSchema = external_exports.enum(CAPTURE_RULE_EVENT_TYPES);
   var BrowserEventKindSchema = external_exports.enum(["window_error", "resource_error"]);
@@ -22935,11 +22987,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       });
     }
     if (value.browser_event_kind === "resource_error") {
-      const hasResourceConstraint = hasValue(value.resource_url) || hasValue(value.resource_urls) || hasValue(value.fingerprint);
-      if (!hasResourceConstraint) {
+      const hasResourceNarrowing = hasValue(value.resource_url) || hasValue(value.resource_urls) || hasValue(value.fingerprint) || hasValue(value.first_party) || hasValue(value.client_kind) || hasValue(value.bot_family) || hasValue(value.browser_page_visibility_state) || hasValue(value.browser_page_ready_state) || hasValue(value.browser_target_tag_name) || hasValue(value.browser_target_attributes) || hasValue(value.error_name) || hasValue(value.message_contains) || hasValue(value.message_equals);
+      if (!hasResourceNarrowing) {
         context.addIssue({
           code: external_exports.ZodIssueCode.custom,
-          message: "Resource-error rules require a resource URL constraint or an exact fingerprint."
+          message: "Resource-error rules require at least one resource, origin, client, page-lifecycle, or fingerprint narrowing field."
         });
       }
     }
@@ -22955,6 +23007,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     threshold_count: external_exports.number().int().min(2).max(1e3).nullable().optional(),
     threshold_window_seconds: external_exports.number().int().min(60).max(86400).nullable().optional(),
     threshold_group_by: CaptureRuleThresholdGroupBySchema.nullable().optional(),
+    threshold_count_mode: CaptureRuleThresholdCountModeSchema.nullable().optional(),
     created_by_user_id: external_exports.string().min(1).max(120).nullable(),
     created_from_incident_id: external_exports.string().min(1).max(120).nullable(),
     created_from_event_id: external_exports.string().min(1).max(120).nullable(),
@@ -22981,6 +23034,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       const thresholdCount = value["threshold_count"];
       const thresholdWindowSeconds = value["threshold_window_seconds"];
       const thresholdGroupBy = value["threshold_group_by"];
+      const thresholdCountMode = value["threshold_count_mode"];
       const matcher = value["matcher"];
       if (action === "sample") {
         if (sampleRate === null || sampleRate === void 0) {
@@ -23060,6 +23114,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           message: "Only threshold rules can set threshold_group_by."
         });
       }
+      if (hasValue(thresholdCountMode)) {
+        context.addIssue({
+          code: external_exports.ZodIssueCode.custom,
+          path: ["threshold_count_mode"],
+          message: "Only threshold rules can set threshold_count_mode."
+        });
+      }
     });
   }
   var CaptureRuleSchema = addCaptureRuleActionValidation(CaptureRuleCoreObjectSchema.extend({
@@ -23083,6 +23144,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     threshold_count: external_exports.number().int().min(2).max(1e3).nullable().optional(),
     threshold_window_seconds: external_exports.number().int().min(60).max(86400).nullable().optional(),
     threshold_group_by: CaptureRuleThresholdGroupBySchema.nullable().optional(),
+    threshold_count_mode: CaptureRuleThresholdCountModeSchema.nullable().optional(),
     created_by_user_id: external_exports.string().min(1).max(120).nullable().default(null),
     created_from_incident_id: external_exports.string().min(1).max(120).nullable().default(null),
     created_from_event_id: external_exports.string().min(1).max(120).nullable().default(null),
@@ -23159,6 +23221,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         message: "Only threshold rules can set threshold_group_by."
       });
     }
+    if (hasValue(value.threshold_count_mode)) {
+      context.addIssue({
+        code: external_exports.ZodIssueCode.custom,
+        path: ["threshold_count_mode"],
+        message: "Only threshold rules can set threshold_count_mode."
+      });
+    }
   }).transform((value) => {
     var _a5;
     return {
@@ -23167,7 +23236,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       sample_event_class: value.action === "sample" ? (_a5 = value.sample_event_class) != null ? _a5 : "preserve" : null,
       threshold_count: value.action === "threshold" ? value.threshold_count : null,
       threshold_window_seconds: value.action === "threshold" ? value.threshold_window_seconds : null,
-      threshold_group_by: value.action === "threshold" ? value.threshold_group_by : null
+      threshold_group_by: value.action === "threshold" ? value.threshold_group_by : null,
+      ...value.threshold_count_mode === void 0 ? {} : {
+        threshold_count_mode: value.action === "threshold" ? value.threshold_count_mode : null
+      }
     };
   });
   var CaptureRuleUpdateSchema = external_exports.object({
@@ -23182,6 +23254,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     threshold_count: external_exports.number().int().min(2).max(1e3).nullable().optional(),
     threshold_window_seconds: external_exports.number().int().min(60).max(86400).nullable().optional(),
     threshold_group_by: CaptureRuleThresholdGroupBySchema.nullable().optional(),
+    threshold_count_mode: CaptureRuleThresholdCountModeSchema.nullable().optional(),
     expires_at: external_exports.string().datetime().nullable().optional()
   }).superRefine((value, context) => {
     if (Object.keys(value).length === 0) {
@@ -23269,6 +23342,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         message: "Threshold rule fields can only be updated while setting action to threshold."
       });
     }
+    if ("threshold_count_mode" in value) {
+      context.addIssue({
+        code: external_exports.ZodIssueCode.custom,
+        path: ["threshold_count_mode"],
+        message: "Threshold rule fields can only be updated while setting action to threshold."
+      });
+    }
   });
   var CaptureRuleResponseSchema = external_exports.object({
     rule: CaptureRuleSchema
@@ -23282,7 +23362,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     rules: external_exports.array(CaptureRuleSchema)
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/capture-rule-evaluation-context.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/capture-rule-evaluation-context.js
   var CaptureRuleEvaluationUrlSchema = external_exports.object({
     host: external_exports.string().min(1).transform((value) => value.toLowerCase()).optional(),
     path: external_exports.string().min(1).transform((value) => value.startsWith("/") ? value : `/${value}`)
@@ -23320,10 +23400,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     status_code: external_exports.number().int().min(0).max(599).optional(),
     fingerprint: CaptureRuleFingerprintSchema.optional(),
     // Server-derived prior versions keep installed exact-match rules effective.
-    fingerprint_aliases: external_exports.array(CaptureRuleFingerprintSchema).max(2).optional()
+    fingerprint_aliases: external_exports.array(CaptureRuleFingerprintSchema).max(4).optional()
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/capture-rule-suggestions.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/request-security.js
+  var eligibility = external_exports.enum(["general", "selected_routes", "inactive"]);
+  var RequestSecurityCoverageSchema = external_exports.object({
+    preset: CapturePresetSchema,
+    statuses: external_exports.object({
+      "401": eligibility,
+      "403": eligibility,
+      "404": eligibility,
+      "429": eligibility
+    }),
+    rules_present: external_exports.boolean()
+  });
+  var windowRule = { version: 1, clock: "received_at", window_seconds: 300 };
+  var sensitive = { minimum: 10, prior_minimum: 3, multiple: 3 };
+  var REQUEST_PRESETS_V1 = {
+    "request.unauthorized": { ...windowRule, repeat: 20, sensitive },
+    "request.access_denied": { ...windowRule, repeat: 20, sensitive },
+    "request.rate_limited": { ...windowRule, repeat: 12, sensitive },
+    "request.probe_pattern": { ...windowRule, repeat: 8, distinct: 3 }
+  };
+
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/capture-rule-suggestions.js
   var CaptureRuleSuggestionConfidenceSchema = external_exports.enum(["high", "medium", "low"]);
   var CaptureRuleSuggestionSchema = external_exports.object({
     suggestion_id: external_exports.string().min(1).max(120),
@@ -23350,7 +23451,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     expires_at: external_exports.string().datetime().nullable().optional()
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/improvement-settings.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/improvement-settings.js
   var ImprovementBundleSensitivityValues = [
     "high_confidence",
     "balanced",
@@ -23373,7 +23474,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     message: "At least one improvement settings field must be provided."
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/analytics-product.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/analytics-product.js
   var AnalyticsOpportunityStatusValues = ["open", "resolved", "snoozed"];
   var AnalyticsOpportunityStatusSchema = external_exports.enum(AnalyticsOpportunityStatusValues);
   var AnalyticsOpportunityBundleStatusValues = [
@@ -23563,7 +23664,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     message: "At least one analytics settings field must be provided."
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/analytics-journey-samples.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/analytics-journey-samples.js
   var AnalyticsHashLikeSchema = external_exports.string().trim().min(1).max(200);
   var AnalyticsJourneySafeScalarSchema = external_exports.union([
     external_exports.string().max(256),
@@ -23659,7 +23760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     journey: AnalyticsJourneySampleArtifactSchema
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/analytics-saved-funnels.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/analytics-saved-funnels.js
   var AnalyticsSavedFunnelKeySchema = external_exports.string().trim().min(1).max(120).regex(/^[A-Za-z][A-Za-z0-9_.:-]*$/);
   var AnalyticsSavedFunnelStepSchema = external_exports.object({
     step_key: AnalyticsSavedFunnelKeySchema,
@@ -23702,7 +23803,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     funnel: AnalyticsSavedFunnelSchema
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/project-color-tags.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/project-color-tags.js
   var PROJECT_COLOR_TAG_VALUES = [
     "red",
     "orange",
@@ -23725,7 +23826,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   ];
   var ProjectColorTagSchema = external_exports.enum(PROJECT_COLOR_TAG_VALUES);
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/analytics-flows.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/analytics-flows.js
   var AnalyticsFlowKeySchema = external_exports.string().trim().regex(/^[a-z][a-z0-9_.-]{0,63}$/);
   var AnalyticsFlowOriginSchema = external_exports.string().max(255).refine((value) => {
     try {
@@ -23798,7 +23899,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     withdraw: Context.strict()
   };
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/public-status.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/public-status.js
   var PublicStatusIdSchema = external_exports.string().regex(/^[a-f0-9]{24}$/);
   var selection = external_exports.object({ project_id: external_exports.string().guid(), check_ids: external_exports.array(external_exports.string().guid()).max(50) }).strict();
   var PublicStatusSettingsSchema = external_exports.object({
@@ -23861,7 +23962,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     next_cursor: external_exports.string().guid().nullable()
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/alert-scope.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/alert-scope.js
   var ALERT_SCOPE_SERVICE_LIMIT = 100;
   var ScopeServiceSchema = external_exports.object({
     service_definition_id: external_exports.string().guid(),
@@ -23880,28 +23981,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     message: "scope_service_count_invalid"
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/request-security.js
-  var eligibility = external_exports.enum(["general", "selected_routes", "inactive"]);
-  var RequestSecurityCoverageSchema = external_exports.object({
-    preset: CapturePresetSchema,
-    statuses: external_exports.object({
-      "401": eligibility,
-      "403": eligibility,
-      "404": eligibility,
-      "429": eligibility
-    }),
-    rules_present: external_exports.boolean()
-  });
-  var windowRule = { version: 1, clock: "received_at", window_seconds: 300 };
-  var sensitive = { minimum: 10, prior_minimum: 3, multiple: 3 };
-  var REQUEST_PRESETS_V1 = {
-    "request.unauthorized": { ...windowRule, repeat: 20, sensitive },
-    "request.access_denied": { ...windowRule, repeat: 20, sensitive },
-    "request.rate_limited": { ...windowRule, repeat: 12, sensitive },
-    "request.probe_pattern": { ...windowRule, repeat: 8, distinct: 3 }
-  };
-
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/security-investigation.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/security-investigation.js
   var count = external_exports.number().int().nonnegative();
   var timestamp = external_exports.string().datetime();
   var reason = external_exports.enum([
@@ -23979,7 +24059,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     next_steps: external_exports.array(external_exports.string().min(1).max(240)).min(1).max(4)
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/alert-coverage.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/alert-coverage.js
   var coverageChannel = external_exports.enum(["email", "slack", "discord", "webhook"]);
   var AlertCoverageQuerySchema = external_exports.strictObject({
     environment: external_exports.string().trim().min(1).max(120),
@@ -23994,7 +24074,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     incident_regressed: external_exports.record(coverageChannel, coverageStatus)
   });
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/security-events.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/security-events.js
   var label = external_exports.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$/);
   var SecuritySourceScopeSchema = external_exports.strictObject({ service: label, environment: label });
   var SecurityRouteScopeSchema = SecuritySourceScopeSchema.extend({
@@ -24187,7 +24267,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     external_exports.object({ ok: external_exports.literal(true), updated: external_exports.number().int().nonnegative().optional() })
   ]);
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/billing-offers.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/billing-offers.js
   var BillingOfferSelectionSchema = external_exports.object({
     target_plan: external_exports.enum(["solo", "team", "business"]),
     interval: external_exports.enum(["month", "year"])
@@ -24224,7 +24304,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     subscription: BillingSubscriptionOfferSchema.nullable()
   }).strict();
 
-  // node_modules/.pnpm/@debugbundle+shared-types@3.11.0/node_modules/@debugbundle/shared-types/dist/index.js
+  // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/index.js
   var SeveritySchema = external_exports.enum(["low", "medium", "high", "critical"]);
   var BundleSdkSchema = external_exports.object({
     name: external_exports.string().min(1),
@@ -24531,7 +24611,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     metadata: BundleMetadataSchema
   });
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/passive-resources.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/passive-resources.js
   var WINDOW = 3e4;
   var MAX_BYTES2 = 32 * 1024;
   var identities = /* @__PURE__ */ new WeakMap();
@@ -24790,10 +24870,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/package.json
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/package.json
   var package_default = {
     name: "@debugbundle/sdk-browser",
-    version: "3.4.0",
+    version: "3.5.0",
     private: false,
     type: "module",
     license: "Apache-2.0",
@@ -24825,12 +24905,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       access: "public"
     },
     dependencies: {
-      "@debugbundle/shared-types": "3.11.0",
+      "@debugbundle/shared-types": "3.13.0",
       "@debugbundle/redaction": "2.9.0"
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/types.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/types.js
   var SDK_NAME = "@debugbundle/sdk-browser";
   var SDK_VERSION = package_default.version;
   var SDK_SCHEMA_VERSION = "2026-03-01";
@@ -24854,7 +24934,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   };
   var DEFAULT_LOG_LEVEL = "warning";
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/native-fields.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/native-fields.js
   function readNativeField(value, key2) {
     try {
       return value !== null && (typeof value === "object" || typeof value === "function") ? value[key2] : void 0;
@@ -24885,7 +24965,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return count2;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/response-json.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/response-json.js
   async function readBoundedBrowserJson(response, signal) {
     var _a5, _b;
     const maximumBytes = 256 * 1024;
@@ -24937,7 +25017,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/fetch-transport.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/fetch-transport.js
   function getFetchSource() {
     const candidate = globalThis["fetch"];
     return typeof candidate === "function" ? candidate : null;
@@ -24992,7 +25072,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return transportMode === "direct" ? JSON.stringify({ events }) : JSON.stringify({ batch: events });
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/runtime.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/runtime.js
   var DEFAULT_REQUEST_FAILURE_PRESET = "balanced";
   var DEFAULT_REQUEST_CAPTURE_EVENTS = "failures_only";
   var DEFAULT_IMMEDIATE_CLIENT_ERROR_STATUSES = [];
@@ -25674,7 +25754,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return "desktop";
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/internal-diagnostics.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/internal-diagnostics.js
   var depth = 0;
   var inBrowserDiagnostic = () => depth > 0;
   var diagnosticCode = (value) => value.length <= 64 && !value.startsWith("dbundle_") && /^[a-z][a-z0-9_]*$/.test(value) ? value : "unknown_rejection";
@@ -25746,7 +25826,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/privacy.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/privacy.js
   var MAX_PROTECTED_BYTES = 256 * 1024;
   var ALLOWED_HTML_RESOURCE_TAGS = /* @__PURE__ */ new Set([
     "script",
@@ -26288,7 +26368,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return fallback();
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/evidence-controller.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/evidence-controller.js
   function browserEvidenceEndpoint(endpoint) {
     const hashAt = endpoint.indexOf("#"), clean = hashAt < 0 ? endpoint : endpoint.slice(0, hashAt);
     return `${clean}${clean.includes("?") ? "&" : "?"}debugbundle_evidence=1`;
@@ -26476,7 +26556,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/diagnostic-capture.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/diagnostic-capture.js
   function createBrowserDiagnosticEvent(config3, payload, correlation, service) {
     const event = createEventEnvelope({
       schema_version: SDK_SCHEMA_VERSION,
@@ -26494,7 +26574,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return event;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/exception-evidence.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/exception-evidence.js
   var NativeError = Error;
   var nativeStackDescriptor;
   var nativePrototypes = /* @__PURE__ */ new Set([
@@ -26654,7 +26734,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return (parsed == null ? void 0 : parsed.success) ? parsed.data : void 0;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/capture-exception.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/capture-exception.js
   function createBrowserExceptionEvent(input2) {
     var _a5, _b, _c;
     const { error: error62, context, config: config3, device, breadcrumbs, probeData, route, correlation, evidence } = input2;
@@ -26698,7 +26778,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           touch_capable: device.touch_capable,
           language: device.language,
           connection_type: device.connection_type,
-          color_scheme_preference: device.color_scheme_preference
+          color_scheme_preference: device.color_scheme_preference,
+          ...device.automated === true ? { automated: true } : {}
         },
         dom_context: domContext
       }
@@ -26712,7 +26793,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return event;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/analytics-friction.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/analytics-friction.js
   var FRICTION_CLICK_THRESHOLD = 3;
   var FRICTION_CLICK_WINDOW_MS = 2e3;
   var FRICTION_CLICK_COOLDOWN_MS = 1e4;
@@ -26767,7 +26848,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/analytics-normalization.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/analytics-normalization.js
   var MAX_CUSTOM_DIMENSIONS = 8;
   var MAX_CUSTOM_KEY_LENGTH = 64;
   var MAX_CUSTOM_STRING_LENGTH = 128;
@@ -27041,7 +27122,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/analytics.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/analytics.js
   var ANALYTICS_EVENT_SCHEMA_VERSION2 = "2026-07-analytics-01";
   var HASH_PATTERN = /^sha256:[a-f0-9]{64}$/i;
   var MAX_PENDING_STANDARD_EVENTS = 16;
@@ -27452,7 +27533,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/before-send.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/before-send.js
   function cloneEvent(event) {
     return JSON.parse(JSON.stringify(event));
   }
@@ -27497,7 +27578,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return EventEnvelopeSchema.safeParse(reduced);
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/capture-helpers.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/capture-helpers.js
   var DEFAULT_REQUEST_FAILURE_PRESET2 = "balanced";
   var DEFAULT_REQUEST_CAPTURE_EVENTS2 = "failures_only";
   var DEFAULT_IMMEDIATE_CLIENT_ERROR_STATUSES2 = [];
@@ -27651,7 +27732,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/resource-origin.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/resource-origin.js
   function httpUrl2(value, base2) {
     if (typeof value !== "string" || !value || value.length > 4096 || /[\u0000-\u0020\u007f]/.test(value))
       return null;
@@ -27679,7 +27760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return {};
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/capture-rules.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/capture-rules.js
   function asRecord2(value) {
     if (value === null || typeof value !== "object" || Array.isArray(value)) {
       return null;
@@ -28230,7 +28311,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return null;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/event-pipeline.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/event-pipeline.js
   function applyBrowserCaptureRules(input2) {
     var _a5;
     const { config: config3, event } = input2;
@@ -28316,7 +28397,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/hooks.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/hooks.js
   var MUTATING_METHODS = /* @__PURE__ */ new Set(["POST", "PUT", "PATCH", "DELETE"]);
   var INTERESTING_RESPONSE_HEADERS = [
     "content-type",
@@ -28703,18 +28784,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       touch_capable: typeof (navigatorObject == null ? void 0 : navigatorObject.maxTouchPoints) === "number" ? navigatorObject.maxTouchPoints > 0 : null,
       language: (_e = navigatorObject == null ? void 0 : navigatorObject.language) != null ? _e : null,
       connection_type: typeof (navigatorObject == null ? void 0 : navigatorObject.connection) === "object" && navigatorObject.connection !== null ? typeof navigatorObject.connection.effectiveType === "string" ? navigatorObject.connection.effectiveType : null : null,
-      color_scheme_preference: colorSchemePreference
+      color_scheme_preference: colorSchemePreference,
+      ...(navigatorObject == null ? void 0 : navigatorObject.webdriver) === true ? { automated: true } : {}
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/native-error-hooks.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/native-error-hooks.js
   function captureNativeError(event, capture, options) {
-    var _a5;
+    var _a5, _b, _c, _d, _e, _f, _g, _h, _i;
     try {
       const browserEvent = normalizeBrowserErrorEvent(event, options);
+      if (browserEvent.kind === "resource_error") {
+        const mode = (_a5 = options == null ? void 0 : options.captureResourceErrors) != null ? _a5 : "all";
+        if (mode === "off") {
+          return;
+        }
+        const visibilityState = (_b = browserEvent.page) == null ? void 0 : _b.visibility_state;
+        const isHiddenOrUnloaded = visibilityState === "hidden" || visibilityState === "prerender" || visibilityState === "unloaded";
+        if (mode === "context_only" || mode === "visible_only" && isHiddenOrUnloaded) {
+          (_h = options == null ? void 0 : options.onResourceBreadcrumb) == null ? void 0 : _h.call(options, {
+            level: "warning",
+            message: "Browser resource load error",
+            tag_name: (_d = (_c = browserEvent.target) == null ? void 0 : _c.tag_name) != null ? _d : null,
+            source_url: (_g = (_f = (_e = browserEvent.target) == null ? void 0 : _e.source_url) != null ? _f : browserEvent.file_name) != null ? _g : null,
+            visibility_state: visibilityState != null ? visibilityState : null
+          });
+          return;
+        }
+      }
       const fallback = browserEvent.kind === "resource_error" ? "Browser resource load error" : "Window error";
       const error62 = readNativeField(event, "error");
-      capture(hasErrorDetails(error62) || typeof error62 === "string" ? error62 : (_a5 = browserEvent.message) != null ? _a5 : fallback, { browser_event: browserEvent });
+      capture(hasErrorDetails(error62) || typeof error62 === "string" ? error62 : (_i = browserEvent.message) != null ? _i : fallback, { browser_event: browserEvent });
     } catch {
     }
   }
@@ -28726,7 +28826,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/suppression.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/suppression.js
   var DUPLICATE_WINDOW_MS = 3e4;
   var LOOP_WINDOW_MS = 2e3;
   var LOOP_THRESHOLD = 10;
@@ -28895,7 +28995,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/transport-lane.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/transport-lane.js
   function createLane() {
     return {
       events: [],
@@ -29130,7 +29230,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     invalidateAdmission(lane);
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/ingestion-acknowledgement.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/ingestion-acknowledgement.js
   var RETRYABLE_REASONS = /* @__PURE__ */ new Set([
     "rate_limited",
     "monthly_quota_exceeded",
@@ -29177,7 +29277,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return typeof value === "number" && Number.isInteger(value) && value >= 0;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/event-transport.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/event-transport.js
   var BrowserEventTransport = class {
     constructor(callbacks) {
       __publicField(this, "callbacks");
@@ -29771,7 +29871,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/trigger-token.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/trigger-token.js
   var PROBE_TRIGGER_TOKEN_PREFIX = "dbundle_probe_";
   function decodeBase64Url(segment) {
     try {
@@ -29860,7 +29960,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/probes.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/probes.js
   var evidencePolicySchema = ResolvedCapturePolicySchema.partial();
   function validEvidenceConfig(payload, status) {
     if (status < 200 || status >= 300 || payload === null || typeof payload !== "object" || Array.isArray(payload))
@@ -30085,7 +30185,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return pattern === label2;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.4.0/node_modules/@debugbundle/sdk-browser/dist/index.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/index.js
   var BrowserSdk = class {
     constructor() {
       __publicField(this, "config", null);
@@ -30194,6 +30294,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         captureClicks: normalizeBoolean(config3.captureClicks, true),
         captureRouteChanges: normalizeBoolean(config3.captureRouteChanges, true),
         captureConsole: normalizeBoolean(config3.captureConsole, false),
+        captureResourceErrors: config3.captureResourceErrors === "visible_only" || config3.captureResourceErrors === "context_only" || config3.captureResourceErrors === "off" ? config3.captureResourceErrors : "all",
         networkFilter: normalizeNetworkFilter(config3.networkFilter),
         sessionSampleRate: normalizeSampleRate(config3.sessionSampleRate, DEFAULT_SESSION_SAMPLE_RATE),
         maxEventsPerSession: normalizePositiveNumber(config3.maxEventsPerSession, DEFAULT_MAX_EVENTS_PER_SESSION),
@@ -30425,10 +30526,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           this.pageUnloading = false;
         };
         const onError = (event) => {
+          var _a5, _b;
           if (!this.eventTransport.canCaptureDebug("frontend_exception"))
             return;
           captureNativeError(event, (error62, context) => this.captureException(error62, context), {
-            pageUnloading: this.pageUnloading
+            pageUnloading: this.pageUnloading,
+            captureResourceErrors: (_b = (_a5 = this.config) == null ? void 0 : _a5.captureResourceErrors) != null ? _b : "all",
+            onResourceBreadcrumb: (data) => {
+              this.addBreadcrumb({
+                ts: (/* @__PURE__ */ new Date()).toISOString(),
+                breadcrumb_type: "console_log",
+                data
+              });
+            }
           });
         };
         const onUnhandledRejection = (event) => {

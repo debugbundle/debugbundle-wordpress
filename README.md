@@ -1,13 +1,13 @@
 # DebugBundle WordPress Plugin
 
-Version 2.3.0 bundles PHP SDK 2.3.0 and Browser SDK 3.4.0. It adds optional failed sign-in reporting and protects security credentials in telemetry.
+Version 2.3.1 bundles PHP SDK 2.3.1 and Browser SDK 3.5.0. It improves noise filtering for routine 4xx responses, extension/third-party noise, and unactionable browser telemetry while retaining failed sign-in reporting and security credential redaction.
 
 WordPress plugin for DebugBundle.
 
 Version 2.1.0 evidence is documented in [MIGRATION-2.1.md](MIGRATION-2.1.md), including explicit recovery, capability negotiation and compatible spool retries.
 
 ![CI](https://img.shields.io/github/actions/workflow/status/debugbundle/debugbundle-wordpress/ci.yml?branch=main&label=ci)
-![Version](https://img.shields.io/badge/version-2.3.0-blue)
+![Version](https://img.shields.io/badge/version-2.3.1-blue)
 ![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
 
 Use this plugin to capture backend PHP/WordPress incidents and user-facing browser incidents from a WordPress site. Browser events are sent through a same-origin WordPress REST relay so the DebugBundle project token stays server-side.
@@ -155,7 +155,7 @@ For PHP 8.6, also set `WORDPRESS_SMOKE_IMAGE=wordpress:php8.6-apache` and
 installs locked development dependencies, run the unit and static-analysis suite
 on that runtime with `make verify-runtime-docker PHP_RUNTIME_IMAGE=wordpress:cli-php8.6`.
 To qualify an existing release ZIP, place it and its matching checksum in `.dist/`
-and set `DEBUGBUNDLE_USE_ASSEMBLED_ARTIFACT=1 VERSION=2.3.0`; no source overlay is
+and set `DEBUGBUNDLE_USE_ASSEMBLED_ARTIFACT=1 VERSION=2.3.1`; no source overlay is
 permitted in that mode. See [the compatibility record](https://github.com/debugbundle/debugbundle-wordpress/blob/main/WORDPRESS-7.2-COMPATIBILITY.md).
 
 For local evidence qualification, first qualify the exact ZIP, then run
