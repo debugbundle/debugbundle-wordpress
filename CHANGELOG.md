@@ -6,6 +6,10 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-22
+
+- Bundle Browser SDK 3.6.0 (retaining PHP SDK 2.3.1) for tab-scoped standard analytics sessions, manual SPA `routeChange()`, expanded browser/OS User-Agent detection, client-side bot filtering, and sanitized flow attribution helpers.
+
 ## [2.3.1] - 2026-12-14
 
 - Bundle PHP SDK 2.3.1 and Browser SDK 3.5.0 to improve noise filtering for routine 4xx responses, extension/third-party noise, and unactionable browser telemetry.

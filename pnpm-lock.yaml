@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@debugbundle/sdk-browser':
-        specifier: 3.5.0
-        version: 3.5.0
+        specifier: 3.6.0
+        version: 3.6.0
       esbuild:
         specifier: ^0.25.5
         version: 0.25.12
@@ -20,8 +20,8 @@ packages:
   '@debugbundle/redaction@2.9.0':
     resolution: {integrity: sha512-Ojhf8S2Qg/HX4rsqjsaHKZWCYAy0GoV/+MBDHNoXT0Mo5ieDyhItBqPLg4CxIumGRofV48WnXxnkn87pbh+gCw==}
 
-  '@debugbundle/sdk-browser@3.5.0':
-    resolution: {integrity: sha512-3k6jHYMgw9HFzSbaiK7nQ6ZEr4apNrhNq+kOfwG20Y1ikWtuyqI7F+qjbTHTJ60jyGdv5uFW+8/c0djY7mr4AA==}
+  '@debugbundle/sdk-browser@3.6.0':
+    resolution: {integrity: sha512-K2GBmhcKOahXntP9UwwSuuWaHxGuaCERdXx7bImmrqE+RtyP9kT37QGgoRFCuePdAba6CTKmtWZs6Cn70Xv1jg==}
 
   '@debugbundle/shared-types@3.13.0':
     resolution: {integrity: sha512-aKlFQ/g7eS2DQqAtfo4wdz16YRzz+qdVcSB3oBZ/lDm5ydAos+b2CuXRcHOqqi6ZfNo+xeI2JcwNWcpeircTzQ==}
@@ -194,7 +194,7 @@ snapshots:
 
   '@debugbundle/redaction@2.9.0': {}
 
-  '@debugbundle/sdk-browser@3.5.0':
+  '@debugbundle/sdk-browser@3.6.0':
     dependencies:
       '@debugbundle/redaction': 2.9.0
       '@debugbundle/shared-types': 3.13.0

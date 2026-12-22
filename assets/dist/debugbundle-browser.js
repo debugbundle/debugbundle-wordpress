@@ -325,7 +325,7 @@
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/browser-stack.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/browser-stack.js
   function sanitizeBrowserStack(stack) {
     return stack.replace(/https?:\/\/[^\s]+/gi, (source) => {
       var _a5, _b, _c, _d;
@@ -23402,6 +23402,91 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // Server-derived prior versions keep installed exact-match rules effective.
     fingerprint_aliases: external_exports.array(CaptureRuleFingerprintSchema).max(4).optional()
   });
+  function classifyCaptureRuleClientFromUserAgent(userAgent) {
+    if (userAgent === null || userAgent === void 0) {
+      return { client_kind: "unknown" };
+    }
+    const lower = userAgent.toLowerCase();
+    const knownBots = [
+      {
+        family: "Googlebot",
+        markers: [
+          "googlebot",
+          "adsbot-google",
+          "google-inspectiontool",
+          "googleother",
+          "google-extended",
+          "mediapartners-google",
+          "apis-google",
+          "storebot-google",
+          "google-read-aloud"
+        ]
+      },
+      { family: "Bingbot", markers: ["bingbot", "msnbot", "bingpreview", "adidxbot"] },
+      { family: "DuckDuckBot", markers: ["duckduckbot", "duckassistbot"] },
+      { family: "Applebot", markers: ["applebot"] },
+      {
+        family: "YandexBot",
+        markers: [
+          "yandexbot",
+          "yandexaccessibilitybot",
+          "yandexmobilebot",
+          "yandeximages",
+          "yandexmetrika"
+        ]
+      },
+      { family: "Baiduspider", markers: ["baiduspider"] },
+      { family: "FacebookBot", markers: ["facebookexternalhit", "facebot"] },
+      {
+        family: "MetaBot",
+        markers: ["meta-externalagent", "meta-externalfetcher", "meta-webindexer"]
+      },
+      { family: "LinkedInBot", markers: ["linkedinbot"] },
+      { family: "TwitterBot", markers: ["twitterbot"] },
+      { family: "Slackbot", markers: ["slackbot"] },
+      { family: "OpenAIBot", markers: ["gptbot", "oai-searchbot", "chatgpt-user"] },
+      { family: "AnthropicBot", markers: ["claudebot", "claude-web", "anthropic-ai"] },
+      { family: "PerplexityBot", markers: ["perplexitybot", "perplexity-user"] },
+      { family: "ByteDanceBot", markers: ["bytespider"] },
+      { family: "AmazonBot", markers: ["amazonbot"] },
+      { family: "AhrefsBot", markers: ["ahrefsbot"] },
+      { family: "SemrushBot", markers: ["semrushbot"] },
+      { family: "MJ12Bot", markers: ["mj12bot"] },
+      { family: "PetalBot", markers: ["petalbot"] },
+      { family: "SogouBot", markers: ["sogou"] },
+      {
+        family: "HeadlessBrowser",
+        markers: [
+          "headlesschrome",
+          "playwright",
+          "puppeteer",
+          "phantomjs",
+          "chrome-lighthouse",
+          "lighthouse"
+        ]
+      },
+      {
+        family: "UptimeMonitor",
+        markers: [
+          "uptimerobot",
+          "pingdom",
+          "statuscake",
+          "datadog/synthetics",
+          "checkly",
+          "newrelicpinger"
+        ]
+      }
+    ];
+    const knownBot = knownBots.find((entry) => entry.markers.some((marker) => lower.includes(marker)));
+    if (knownBot !== void 0) {
+      return { client_kind: "bot", bot_family: knownBot.family };
+    }
+    const sanitized = lower.replace(/\bcubot\b/g, "");
+    if (["bot", "crawler", "spider", "slurp", "webindexer"].some((marker) => sanitized.includes(marker))) {
+      return { client_kind: "bot", bot_family: "OtherBot" };
+    }
+    return { client_kind: "human" };
+  }
 
   // node_modules/.pnpm/@debugbundle+shared-types@3.13.0/node_modules/@debugbundle/shared-types/dist/request-security.js
   var eligibility = external_exports.enum(["general", "selected_routes", "inactive"]);
@@ -24611,7 +24696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     metadata: BundleMetadataSchema
   });
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/passive-resources.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/passive-resources.js
   var WINDOW = 3e4;
   var MAX_BYTES2 = 32 * 1024;
   var identities = /* @__PURE__ */ new WeakMap();
@@ -24870,10 +24955,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/package.json
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/package.json
   var package_default = {
     name: "@debugbundle/sdk-browser",
-    version: "3.5.0",
+    version: "3.6.0",
     private: false,
     type: "module",
     license: "Apache-2.0",
@@ -24910,7 +24995,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/types.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/types.js
   var SDK_NAME = "@debugbundle/sdk-browser";
   var SDK_VERSION = package_default.version;
   var SDK_SCHEMA_VERSION = "2026-03-01";
@@ -24934,7 +25019,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   };
   var DEFAULT_LOG_LEVEL = "warning";
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/native-fields.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/native-fields.js
   function readNativeField(value, key2) {
     try {
       return value !== null && (typeof value === "object" || typeof value === "function") ? value[key2] : void 0;
@@ -24965,7 +25050,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return count2;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/response-json.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/response-json.js
   async function readBoundedBrowserJson(response, signal) {
     var _a5, _b;
     const maximumBytes = 256 * 1024;
@@ -25017,7 +25102,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/fetch-transport.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/fetch-transport.js
   function getFetchSource() {
     const candidate = globalThis["fetch"];
     return typeof candidate === "function" ? candidate : null;
@@ -25072,7 +25157,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return transportMode === "direct" ? JSON.stringify({ events }) : JSON.stringify({ batch: events });
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/runtime.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/runtime.js
   var DEFAULT_REQUEST_FAILURE_PRESET = "balanced";
   var DEFAULT_REQUEST_CAPTURE_EVENTS = "failures_only";
   var DEFAULT_IMMEDIATE_CLIENT_ERROR_STATUSES = [];
@@ -25138,8 +25223,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return candidate;
   }
   function getLocalStorageSource() {
+    return readStorageSource("localStorage");
+  }
+  function getSessionStorageSource() {
+    return readStorageSource("sessionStorage");
+  }
+  function readStorageSource(key2) {
     try {
-      const candidate = globalThis["localStorage"];
+      const candidate = globalThis[key2];
       if (candidate === null || typeof candidate !== "object" || typeof candidate["getItem"] !== "function" || typeof candidate["setItem"] !== "function" || typeof candidate["removeItem"] !== "function") {
         return null;
       }
@@ -25694,50 +25785,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `${tagName}${id2}`;
   }
   function parseBrowserIdentity(userAgent) {
-    var _a5, _b, _c;
+    var _a5, _b, _c, _d, _e, _f;
     if (userAgent === null) {
       return { name: "Unknown", version: "0" };
     }
-    const chromeMatch = /Chrome\/([\d.]+)/.exec(userAgent);
-    if (chromeMatch !== null) {
-      return { name: "Chrome", version: (_a5 = chromeMatch[1]) != null ? _a5 : "0" };
+    const edgeMatch = /Edg(?:A|iOS)?\/([\d.]+)/.exec(userAgent);
+    if (edgeMatch !== null) {
+      return { name: "Edge", version: (_a5 = edgeMatch[1]) != null ? _a5 : "0" };
     }
-    const firefoxMatch = /Firefox\/([\d.]+)/.exec(userAgent);
+    const operaMatch = /(?:OPR|Opera)\/([\d.]+)/.exec(userAgent);
+    if (operaMatch !== null) {
+      return { name: "Opera", version: (_b = operaMatch[1]) != null ? _b : "0" };
+    }
+    const samsungMatch = /SamsungBrowser\/([\d.]+)/.exec(userAgent);
+    if (samsungMatch !== null) {
+      return { name: "Samsung Internet", version: (_c = samsungMatch[1]) != null ? _c : "0" };
+    }
+    const chromeMatch = /(?:Chrome|CriOS)\/([\d.]+)/.exec(userAgent);
+    if (chromeMatch !== null) {
+      return { name: "Chrome", version: (_d = chromeMatch[1]) != null ? _d : "0" };
+    }
+    const firefoxMatch = /(?:Firefox|FxiOS)\/([\d.]+)/.exec(userAgent);
     if (firefoxMatch !== null) {
-      return { name: "Firefox", version: (_b = firefoxMatch[1]) != null ? _b : "0" };
+      return { name: "Firefox", version: (_e = firefoxMatch[1]) != null ? _e : "0" };
     }
     const safariMatch = /Version\/([\d.]+).*Safari/.exec(userAgent);
     if (safariMatch !== null) {
-      return { name: "Safari", version: (_c = safariMatch[1]) != null ? _c : "0" };
+      return { name: "Safari", version: (_f = safariMatch[1]) != null ? _f : "0" };
     }
     return { name: "Unknown", version: "0" };
   }
   function parseOsIdentity(userAgent) {
-    var _a5, _b, _c, _d;
+    var _a5, _b, _c, _d, _e;
     if (userAgent === null) {
       return { name: null, version: null };
-    }
-    const macMatch = /Mac OS X ([\d_]+)/.exec(userAgent);
-    if (macMatch !== null) {
-      return {
-        name: "macOS",
-        version: ((_a5 = macMatch[1]) != null ? _a5 : "").replaceAll("_", ".") || null
-      };
-    }
-    const windowsMatch = /Windows NT ([\d.]+)/.exec(userAgent);
-    if (windowsMatch !== null) {
-      return { name: "Windows", version: (_b = windowsMatch[1]) != null ? _b : null };
-    }
-    const androidMatch = /Android ([\d.]+)/.exec(userAgent);
-    if (androidMatch !== null) {
-      return { name: "Android", version: (_c = androidMatch[1]) != null ? _c : null };
     }
     const iosMatch = /OS ([\d_]+) like Mac OS X/.exec(userAgent);
     if (iosMatch !== null) {
       return {
         name: "iOS",
-        version: ((_d = iosMatch[1]) != null ? _d : "").replaceAll("_", ".") || null
+        version: ((_a5 = iosMatch[1]) != null ? _a5 : "").replaceAll("_", ".") || null
       };
+    }
+    const androidMatch = /Android ([\d.]+)/.exec(userAgent);
+    if (androidMatch !== null) {
+      return { name: "Android", version: (_b = androidMatch[1]) != null ? _b : null };
+    }
+    const windowsMatch = /Windows NT ([\d.]+)/.exec(userAgent);
+    if (windowsMatch !== null) {
+      return { name: "Windows", version: (_c = windowsMatch[1]) != null ? _c : null };
+    }
+    const chromeOsMatch = /CrOS\s+\S+\s+([\d.]+)/.exec(userAgent);
+    if (chromeOsMatch !== null || /\bCrOS\b/.test(userAgent)) {
+      return { name: "ChromeOS", version: (_d = chromeOsMatch == null ? void 0 : chromeOsMatch[1]) != null ? _d : null };
+    }
+    const macMatch = /Mac OS X ([\d_]+)/.exec(userAgent);
+    if (macMatch !== null) {
+      return {
+        name: "macOS",
+        version: ((_e = macMatch[1]) != null ? _e : "").replaceAll("_", ".") || null
+      };
+    }
+    if (/\bLinux\b/i.test(userAgent)) {
+      return { name: "Linux", version: null };
     }
     return { name: null, version: null };
   }
@@ -25754,7 +25864,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return "desktop";
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/internal-diagnostics.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/internal-diagnostics.js
   var depth = 0;
   var inBrowserDiagnostic = () => depth > 0;
   var diagnosticCode = (value) => value.length <= 64 && !value.startsWith("dbundle_") && /^[a-z][a-z0-9_]*$/.test(value) ? value : "unknown_rejection";
@@ -25826,7 +25936,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/privacy.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/privacy.js
   var MAX_PROTECTED_BYTES = 256 * 1024;
   var ALLOWED_HTML_RESOURCE_TAGS = /* @__PURE__ */ new Set([
     "script",
@@ -26368,7 +26478,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return fallback();
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/evidence-controller.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/evidence-controller.js
   function browserEvidenceEndpoint(endpoint) {
     const hashAt = endpoint.indexOf("#"), clean = hashAt < 0 ? endpoint : endpoint.slice(0, hashAt);
     return `${clean}${clean.includes("?") ? "&" : "?"}debugbundle_evidence=1`;
@@ -26556,7 +26666,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/diagnostic-capture.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/diagnostic-capture.js
   function createBrowserDiagnosticEvent(config3, payload, correlation, service) {
     const event = createEventEnvelope({
       schema_version: SDK_SCHEMA_VERSION,
@@ -26574,7 +26684,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return event;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/exception-evidence.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/exception-evidence.js
   var NativeError = Error;
   var nativeStackDescriptor;
   var nativePrototypes = /* @__PURE__ */ new Set([
@@ -26734,7 +26844,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return (parsed == null ? void 0 : parsed.success) ? parsed.data : void 0;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/capture-exception.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/capture-exception.js
   function createBrowserExceptionEvent(input2) {
     var _a5, _b, _c;
     const { error: error62, context, config: config3, device, breadcrumbs, probeData, route, correlation, evidence } = input2;
@@ -26793,7 +26903,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return event;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/analytics-friction.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/analytics-friction.js
   var FRICTION_CLICK_THRESHOLD = 3;
   var FRICTION_CLICK_WINDOW_MS = 2e3;
   var FRICTION_CLICK_COOLDOWN_MS = 1e4;
@@ -26848,7 +26958,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/analytics-normalization.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/analytics-normalization.js
   var MAX_CUSTOM_DIMENSIONS = 8;
   var MAX_CUSTOM_KEY_LENGTH = 64;
   var MAX_CUSTOM_STRING_LENGTH = 128;
@@ -26874,6 +26984,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var STRUCTURAL_INPUT_TYPES = /* @__PURE__ */ new Set(["button", "checkbox", "radio", "reset", "submit"]);
   var NON_FRICTION_CONTROL_TAGS = /* @__PURE__ */ new Set(["input", "textarea", "select", "option", "label"]);
   var STANDARD_VISITOR_STORAGE_PREFIX = "debugbundle.analytics.visitor.v1";
+  var STANDARD_SESSION_STORAGE_PREFIX = "debugbundle.analytics.session.v1";
+  var STANDARD_SESSION_TIMEOUT_MS = 30 * 6e4;
+  var SESSION_ID_PATTERN = /^[a-f0-9-]{16,128}$/i;
   var BUILT_IN_DIMENSION_KEYS = /* @__PURE__ */ new Set([
     "auth_state",
     "device_type",
@@ -26891,6 +27004,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "country_code",
     "region_code"
   ]);
+  function isAutomatedAnalyticsBrowser(device) {
+    if (device === null) {
+      return false;
+    }
+    if (device.automated === true) {
+      return true;
+    }
+    return classifyCaptureRuleClientFromUserAgent(device.user_agent).client_kind === "bot";
+  }
   async function resolveStandardAnalyticsVisitor(projectToken, onStorageKeyResolved) {
     const projectScopeHash = await hashAnalyticsValue(projectToken);
     if (projectScopeHash === null) {
@@ -26909,6 +27031,51 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var _a5;
     try {
       (_a5 = getLocalStorageSource()) == null ? void 0 : _a5.removeItem(storageKey);
+    } catch {
+    }
+  }
+  async function resolveStandardAnalyticsSession(projectToken, fallbackSessionId, nowMs = Date.now(), onStorageKeyResolved) {
+    const storage = getSessionStorageSource();
+    if (storage === null) {
+      return null;
+    }
+    const projectScopeHash = await hashAnalyticsValue(projectToken);
+    if (projectScopeHash === null) {
+      return null;
+    }
+    const storageKey = `${STANDARD_SESSION_STORAGE_PREFIX}.${projectScopeHash.slice("sha256:".length)}`;
+    onStorageKeyResolved == null ? void 0 : onStorageKeyResolved(storageKey);
+    try {
+      const raw = storage.getItem(storageKey);
+      if (typeof raw === "string") {
+        const parsed = JSON.parse(raw);
+        if (parsed !== null && typeof parsed === "object" && !Array.isArray(parsed) && typeof parsed["id"] === "string" && SESSION_ID_PATTERN.test(parsed["id"]) && typeof parsed["lastActivityAtMs"] === "number") {
+          const lastActivityAtMs = parsed["lastActivityAtMs"];
+          const id2 = parsed["id"];
+          if (Number.isFinite(lastActivityAtMs) && lastActivityAtMs <= nowMs + 6e4 && nowMs - lastActivityAtMs <= STANDARD_SESSION_TIMEOUT_MS) {
+            storage.setItem(storageKey, JSON.stringify({ id: id2, lastActivityAtMs: nowMs }));
+            return { storageKey, sessionId: id2, resumed: true };
+          }
+        }
+      }
+      const sessionId = SESSION_ID_PATTERN.test(fallbackSessionId) ? fallbackSessionId : createBrowserTraceId();
+      storage.setItem(storageKey, JSON.stringify({ id: sessionId, lastActivityAtMs: nowMs }));
+      return { storageKey, sessionId, resumed: false };
+    } catch {
+      return null;
+    }
+  }
+  function touchStoredAnalyticsSession(storageKey, sessionId, nowMs = Date.now()) {
+    var _a5;
+    try {
+      (_a5 = getSessionStorageSource()) == null ? void 0 : _a5.setItem(storageKey, JSON.stringify({ id: sessionId, lastActivityAtMs: nowMs }));
+    } catch {
+    }
+  }
+  function removeStoredAnalyticsSession(storageKey) {
+    var _a5;
+    try {
+      (_a5 = getSessionStorageSource()) == null ? void 0 : _a5.removeItem(storageKey);
     } catch {
     }
   }
@@ -27122,7 +27289,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/analytics.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/analytics.js
   var ANALYTICS_EVENT_SCHEMA_VERSION2 = "2026-07-analytics-01";
   var HASH_PATTERN = /^sha256:[a-f0-9]{64}$/i;
   var MAX_PENDING_STANDARD_EVENTS = 16;
@@ -27149,6 +27316,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         },
         pageView: (input2 = {}) => {
           this.captureWhenReady(() => this.capturePageView(input2, "page_view"));
+        },
+        routeChange: (input2 = {}) => {
+          this.captureWhenReady(() => this.captureManualRouteChange(input2));
         },
         track: (name, dimensions = {}) => {
           this.captureWhenReady(() => this.captureSignal("action", { action_key: name }, dimensions));
@@ -27184,6 +27354,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         this.lastRoute = null;
         return;
       }
+      if ((config3 == null ? void 0 : config3.filterBots) !== false && isAutomatedAnalyticsBrowser(this.host.getDeviceInfo())) {
+        this.active = null;
+        this.lastRoute = null;
+        return;
+      }
       const sampleRate = normalizeSampleRate(config3 == null ? void 0 : config3.sampleRate, 1);
       if (sampleRate <= 0 || Math.random() > sampleRate) {
         this.active = null;
@@ -27205,14 +27380,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         captureActions: true,
         trackActions: (config3 == null ? void 0 : config3.trackActions) === true,
         trackFrictionSignals: (config3 == null ? void 0 : config3.trackFrictionSignals) !== false,
+        normalizeRoute: typeof (config3 == null ? void 0 : config3.normalizeRoute) === "function" ? config3.normalizeRoute : null,
         sampleRate,
         sessionId: this.host.getSessionId(),
+        sessionStorageKey: null,
+        sessionResumed: false,
         sessionStartedAtMs: Date.now(),
         sessionPageviews: 0,
         captureReady: options.deferCapture !== true,
         pendingCaptures: [],
         visitorIdHash: null,
         visitorStorageKey: null,
+        standardIdentityInitialized: false,
         visitorInitializationPending: false,
         pendingEvents: [],
         userIdHash: null,
@@ -27247,7 +27426,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     captureSessionStart() {
       var _a5;
-      if (((_a5 = this.active) == null ? void 0 : _a5.trackSessions) !== true) {
+      if (((_a5 = this.active) == null ? void 0 : _a5.trackSessions) !== true || this.active.sessionResumed) {
         return;
       }
       this.enqueue("session_start", {}, null, {});
@@ -27348,9 +27527,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         }
       });
     }
-    capturePageView(input2, kind) {
-      var _a5, _b;
-      const route = normalizeAnalyticsRoute((_a5 = input2.path) != null ? _a5 : this.host.getCurrentRoute(), (_b = input2.title) != null ? _b : null);
+    resolveNormalizedRoute(input2) {
+      var _a5, _b, _c, _d, _e;
+      const rawPath = (_a5 = input2.path) != null ? _a5 : this.host.getCurrentRoute();
+      const normalizer = (_c = (_b = this.active) == null ? void 0 : _b.normalizeRoute) != null ? _c : null;
+      if (normalizer !== null) {
+        if (typeof rawPath !== "string" || rawPath.trim().length === 0) {
+          return null;
+        }
+        try {
+          const mappedPath = normalizer(rawPath);
+          if (typeof mappedPath !== "string" || mappedPath.trim().length === 0) {
+            return null;
+          }
+          return normalizeAnalyticsRoute(mappedPath, (_d = input2.title) != null ? _d : null);
+        } catch {
+          return null;
+        }
+      }
+      return normalizeAnalyticsRoute(rawPath, (_e = input2.title) != null ? _e : null);
+    }
+    captureManualRouteChange(input2) {
+      const route = this.resolveNormalizedRoute(input2);
+      if (route === null) {
+        return;
+      }
+      if (this.lastRoute === null) {
+        this.capturePageView(input2, "page_view", route);
+        return;
+      }
+      if (route.normalized_path === this.lastRoute.normalized_path) {
+        return;
+      }
+      this.capturePageView(input2, "route_change", route);
+    }
+    capturePageView(input2, kind, preNormalizedRoute) {
+      const route = preNormalizedRoute != null ? preNormalizedRoute : this.resolveNormalizedRoute(input2);
       if (route === null) {
         return;
       }
@@ -27446,12 +27658,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         }
         return true;
       }
+      if (active.sessionStorageKey !== null) {
+        touchStoredAnalyticsSession(active.sessionStorageKey, active.sessionId, Date.now());
+      }
       this.host.enqueue(event);
       return true;
     }
     async initializeStandardVisitor(active) {
       var _a5;
-      if (active.privacyMode !== "standard" || !active.enabled || !active.consentGranted || active.visitorIdHash !== null || active.visitorInitializationPending) {
+      if (active.privacyMode !== "standard" || !active.enabled || !active.consentGranted || active.standardIdentityInitialized || active.visitorInitializationPending) {
         return;
       }
       const projectToken = (_a5 = this.host.getConfig()) == null ? void 0 : _a5.projectToken;
@@ -27460,22 +27675,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
       active.visitorInitializationPending = true;
       try {
-        const visitor = await resolveStandardAnalyticsVisitor(projectToken, (storageKey) => {
-          active.visitorStorageKey = storageKey;
-          if (this.active !== active || active.privacyMode !== "standard" || !active.consentGranted) {
-            removeStoredAnalyticsVisitor(storageKey);
+        const [visitor, session] = await Promise.all([
+          resolveStandardAnalyticsVisitor(projectToken, (storageKey) => {
+            active.visitorStorageKey = storageKey;
+            if (this.active !== active || active.privacyMode !== "standard" || !active.consentGranted) {
+              removeStoredAnalyticsVisitor(storageKey);
+            }
+          }),
+          resolveStandardAnalyticsSession(projectToken, active.sessionId, Date.now(), (storageKey) => {
+            active.sessionStorageKey = storageKey;
+            if (this.active !== active || active.privacyMode !== "standard" || !active.consentGranted) {
+              removeStoredAnalyticsSession(storageKey);
+            }
+          })
+        ]);
+        const stillAllowed = this.active === active && active.privacyMode === "standard" && active.consentGranted;
+        if (visitor !== null) {
+          active.visitorStorageKey = visitor.storageKey;
+          if (!stillAllowed) {
+            removeStoredAnalyticsVisitor(visitor.storageKey);
+          } else {
+            active.visitorIdHash = visitor.visitorIdHash;
           }
-        });
-        if (visitor === null) {
-          return;
         }
-        active.visitorStorageKey = visitor.storageKey;
-        if (this.active !== active || active.privacyMode !== "standard" || !active.consentGranted) {
-          removeStoredAnalyticsVisitor(visitor.storageKey);
-          return;
+        if (session !== null) {
+          active.sessionStorageKey = session.storageKey;
+          if (!stillAllowed) {
+            removeStoredAnalyticsSession(session.storageKey);
+          } else {
+            active.sessionId = session.sessionId;
+            active.sessionResumed = session.resumed;
+          }
         }
-        if (this.active === active && active.privacyMode === "standard" && active.consentGranted) {
-          active.visitorIdHash = visitor.visitorIdHash;
+        if (stillAllowed) {
+          active.standardIdentityInitialized = true;
         }
       } catch {
       } finally {
@@ -27489,7 +27722,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (active.visitorStorageKey !== null) {
         removeStoredAnalyticsVisitor(active.visitorStorageKey);
       }
+      if (active.sessionStorageKey !== null) {
+        removeStoredAnalyticsSession(active.sessionStorageKey);
+      }
       active.visitorIdHash = null;
+      active.sessionStorageKey = null;
+      active.sessionResumed = false;
+      active.standardIdentityInitialized = false;
       active.pendingEvents = [];
     }
     flushPendingEvents(active) {
@@ -27499,6 +27738,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return;
       }
       for (const event of pendingEvents) {
+        if (active.sessionResumed && event.payload.kind === "session_start") {
+          continue;
+        }
+        event.correlation.session_id = active.sessionId;
         event.correlation.visitor_id_hash = active.visitorIdHash;
         this.host.enqueue(event);
       }
@@ -27533,7 +27776,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/before-send.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/before-send.js
   function cloneEvent(event) {
     return JSON.parse(JSON.stringify(event));
   }
@@ -27578,7 +27821,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return EventEnvelopeSchema.safeParse(reduced);
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/capture-helpers.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/capture-helpers.js
   var DEFAULT_REQUEST_FAILURE_PRESET2 = "balanced";
   var DEFAULT_REQUEST_CAPTURE_EVENTS2 = "failures_only";
   var DEFAULT_IMMEDIATE_CLIENT_ERROR_STATUSES2 = [];
@@ -27732,7 +27975,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/resource-origin.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/resource-origin.js
   function httpUrl2(value, base2) {
     if (typeof value !== "string" || !value || value.length > 4096 || /[\u0000-\u0020\u007f]/.test(value))
       return null;
@@ -27760,7 +28003,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return {};
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/capture-rules.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/capture-rules.js
   function asRecord2(value) {
     if (value === null || typeof value !== "object" || Array.isArray(value)) {
       return null;
@@ -28311,7 +28554,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return null;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/event-pipeline.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/event-pipeline.js
   function applyBrowserCaptureRules(input2) {
     var _a5;
     const { config: config3, event } = input2;
@@ -28397,7 +28640,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/hooks.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/hooks.js
   var MUTATING_METHODS = /* @__PURE__ */ new Set(["POST", "PUT", "PATCH", "DELETE"]);
   var INTERESTING_RESPONSE_HEADERS = [
     "content-type",
@@ -28789,7 +29032,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/native-error-hooks.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/native-error-hooks.js
   function captureNativeError(event, capture, options) {
     var _a5, _b, _c, _d, _e, _f, _g, _h, _i;
     try {
@@ -28826,7 +29069,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/suppression.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/suppression.js
   var DUPLICATE_WINDOW_MS = 3e4;
   var LOOP_WINDOW_MS = 2e3;
   var LOOP_THRESHOLD = 10;
@@ -28995,7 +29238,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   };
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/transport-lane.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/transport-lane.js
   function createLane() {
     return {
       events: [],
@@ -29230,7 +29473,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     invalidateAdmission(lane);
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/ingestion-acknowledgement.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/ingestion-acknowledgement.js
   var RETRYABLE_REASONS = /* @__PURE__ */ new Set([
     "rate_limited",
     "monthly_quota_exceeded",
@@ -29277,7 +29520,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return typeof value === "number" && Number.isInteger(value) && value >= 0;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/event-transport.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/event-transport.js
   var BrowserEventTransport = class {
     constructor(callbacks) {
       __publicField(this, "callbacks");
@@ -29871,7 +30114,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/trigger-token.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/trigger-token.js
   var PROBE_TRIGGER_TOKEN_PREFIX = "dbundle_probe_";
   function decodeBase64Url(segment) {
     try {
@@ -29960,7 +30203,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/probes.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/probes.js
   var evidencePolicySchema = ResolvedCapturePolicySchema.partial();
   function validEvidenceConfig(payload, status) {
     if (status < 200 || status >= 300 || payload === null || typeof payload !== "object" || Array.isArray(payload))
@@ -30185,7 +30428,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return pattern === label2;
   }
 
-  // node_modules/.pnpm/@debugbundle+sdk-browser@3.5.0/node_modules/@debugbundle/sdk-browser/dist/index.js
+  // node_modules/.pnpm/@debugbundle+sdk-browser@3.6.0/node_modules/@debugbundle/sdk-browser/dist/index.js
   var BrowserSdk = class {
     constructor() {
       __publicField(this, "config", null);
