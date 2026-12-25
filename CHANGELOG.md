@@ -6,6 +6,10 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-25
+
+- Fix `scripts/browser-asset-config.php` `wp_register_script` stub signature to accept WordPress 6.3+ `bool|array $args` and verify deferred browser script registration.
+
 ## [2.5.0] - 2026-12-25
 
 - Bundle PHP SDK 2.4.2 and Browser SDK 3.7.0.

@@ -17,7 +17,12 @@ function get_option(string $name, mixed $default = false): mixed
 function home_url(string $path): string { return 'https://wordpress.example' . $path; }
 function wp_parse_url(string $url, int $component): mixed { return parse_url($url, $component); }
 function plugins_url(string $path, string $plugin): string { return '/wp-content/plugins/debugbundle/' . $path; }
-function wp_register_script(string $handle, string $url, array $deps, string $version, bool $footer): void {}
+function wp_register_script(string $handle, string $url, array $deps, string $version, bool|array $args = false): void
+{
+    if (!is_array($args) || ($args['strategy'] ?? null) !== 'defer') {
+        throw new RuntimeException('Expected deferred browser script registration');
+    }
+}
 function wp_enqueue_script(string $handle): void {}
 function wp_json_encode(mixed $value): string { return json_encode($value, JSON_THROW_ON_ERROR); }
 function wp_add_inline_script(string $handle, string $script, string $position): void
