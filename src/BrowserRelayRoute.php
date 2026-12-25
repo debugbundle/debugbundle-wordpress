@@ -124,7 +124,9 @@ final class BrowserRelayRoute
         }
 
         if ($acceptedEvents !== []) {
-            $deadline = hrtime(true) + 5_000_000_000;
+            // Bound synchronous relay forwarding to 1.5s so PHP-FPM workers are never stalled;
+            // slow upstream deliveries remain safely in the spool for WP-Cron retry.
+            $deadline = hrtime(true) + 1_500_000_000;
             $spoolFiles = $this->spool->writeBatches($acceptedEvents);
             if ($spoolFiles === null) {
                 return $this->response(['accepted' => 0, 'rejected' => count($acceptedEvents), 'errors' => ['relay_privacy_unavailable']], 503, $responseHeaders);

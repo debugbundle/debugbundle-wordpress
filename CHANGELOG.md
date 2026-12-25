@@ -6,6 +6,12 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-25
+
+- Bundle PHP SDK 2.4.2 and Browser SDK 3.7.0.
+- Minify and tree-shake the bundled browser asset (`assets/dist/debugbundle-browser.js`) and enqueue it with WordPress `strategy: 'defer'`.
+- Bound synchronous browser relay forwarding to 1.5s (leaving slow upstream deliveries in the WP-Cron spool) and skip routine non-5xx noise on `/xmlrpc.php`, `/wp-login.php`, and `/wp-cron.php` (configurable via `debugbundle_skip_routine_wp_noise`).
+
 ## [2.4.0] - 2026-12-22
 
 - Bundle Browser SDK 3.6.0 (retaining PHP SDK 2.3.1) for tab-scoped standard analytics sessions, manual SPA `routeChange()`, expanded browser/OS User-Agent detection, client-side bot filtering, and sanitized flow attribution helpers.

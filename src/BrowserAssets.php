@@ -47,7 +47,12 @@ final class BrowserAssets
         $assetUrl = \plugins_url($relativeAssetPath, $this->pluginFile);
         $version = is_file($filePath) ? (string) filemtime($filePath) : $this->pluginVersion();
 
-        \wp_register_script($handle, $assetUrl, [], $version, !$this->settings->shouldLoadBrowserInHead());
+        // WordPress 6.3+ supports strategy=>'defer' so the SDK never render-blocks page loads.
+        $scriptArgs = [
+            'in_footer' => !$this->settings->shouldLoadBrowserInHead(),
+            'strategy' => 'defer',
+        ];
+        \wp_register_script($handle, $assetUrl, [], $version, $scriptArgs);
         \wp_add_inline_script(
             $handle,
             'window.DebugBundleWordPressConfig = ' . wp_json_encode($this->settings->frontendScriptConfig()) . ';',

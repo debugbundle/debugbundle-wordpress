@@ -111,8 +111,23 @@ final class SdkBootstrap
         }
 
         try {
+            $statusCode = http_response_code() ?: 200;
+            $path = $this->requestPath();
+            if ($this->shouldSkipRoutineWordPressNoise($path, $statusCode)) {
+                return;
+            }
             $this->attachContext();
-            $this->sdk->captureRequest($this->buildRequestPayload(), $this->buildResponsePayload());
+            // Avoid building full query/header snapshots for routine 200 OK requests when no exception occurred.
+            $responsePayload = $this->buildResponsePayload($statusCode);
+            $requestPayload = ($statusCode >= 400 || $statusCode === 0)
+                ? $this->buildRequestPayload()
+                : [
+                    'method' => Sanitization::requestMethod('GET'),
+                    'path' => $path,
+                    'query' => [],
+                    'headers' => [],
+                ];
+            $this->sdk->captureRequest($requestPayload, $responsePayload);
         } catch (\Throwable $throwable) {
             $this->recordBackendDiagnostic($throwable);
         }
@@ -124,6 +139,10 @@ final class SdkBootstrap
             return;
         }
         try {
+            // Release the PHP-FPM client connection before flushing telemetry over the network.
+            if (function_exists('fastcgi_finish_request')) {
+                @\fastcgi_finish_request();
+            }
             if ($this->sdk->getLastEventAt() !== null) {
                 Diagnostics::recordBackendFlush($this->sdk->getLastEventAt());
             }
@@ -131,6 +150,29 @@ final class SdkBootstrap
         } catch (\Throwable $throwable) {
             $this->recordBackendDiagnostic($throwable);
         }
+    }
+
+    private function shouldSkipRoutineWordPressNoise(string $path, int $statusCode): bool
+    {
+        // Always capture server errors (5xx) and fatal failures regardless of endpoint.
+        if ($statusCode >= 500 || $statusCode === 0) {
+            return false;
+        }
+        $normalized = strtolower($path);
+        $isRoutineNoisyEndpoint = str_ends_with($normalized, '/xmlrpc.php')
+            || str_ends_with($normalized, '/wp-login.php')
+            || str_ends_with($normalized, '/wp-cron.php');
+        if (!$isRoutineNoisyEndpoint) {
+            return false;
+        }
+        $isRoutineStatus = in_array($statusCode, [200, 403, 404, 405], true);
+        if (!$isRoutineStatus) {
+            return false;
+        }
+        if (function_exists('apply_filters')) {
+            return (bool) \apply_filters('debugbundle_skip_routine_wp_noise', true);
+        }
+        return true;
     }
 
     private function attachContext(): void
@@ -163,10 +205,10 @@ final class SdkBootstrap
     }
 
     /** @return array<string, mixed> */
-    private function buildResponsePayload(): array
+    private function buildResponsePayload(?int $statusCode = null): array
     {
         return [
-            'status_code' => http_response_code() ?: 200,
+            'status_code' => $statusCode ?? (http_response_code() ?: 200),
             'duration_ms' => (int) round((microtime(true) - $this->requestStartedAt) * 1000),
         ];
     }

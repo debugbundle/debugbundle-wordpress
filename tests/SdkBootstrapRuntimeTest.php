@@ -232,6 +232,30 @@ final class SdkBootstrapRuntimeTest extends TestCase
         $GLOBALS['debugbundle_wp_test_current_user_id'] = 0;
         self::assertNull($userHash->invoke($bootstrap));
     }
+
+    public function testRoutineWordPressEndpointNoiseFilterSkipsNon5xxAndPreserves5xx(): void
+    {
+        $bootstrap = new SdkBootstrap(new Settings());
+        $shouldSkip = new \ReflectionMethod($bootstrap, 'shouldSkipRoutineWordPressNoise');
+
+        self::assertTrue($shouldSkip->invoke($bootstrap, '/xmlrpc.php', 404));
+        self::assertTrue($shouldSkip->invoke($bootstrap, '/wp-login.php', 200));
+        self::assertTrue($shouldSkip->invoke($bootstrap, '/wp-cron.php', 200));
+        self::assertTrue($shouldSkip->invoke($bootstrap, '/blog/xmlrpc.php', 403));
+
+        // 5xx server errors and non-noise endpoints are never skipped.
+        self::assertFalse($shouldSkip->invoke($bootstrap, '/xmlrpc.php', 500));
+        self::assertFalse($shouldSkip->invoke($bootstrap, '/wp-login.php', 503));
+        self::assertFalse($shouldSkip->invoke($bootstrap, '/checkout', 404));
+
+        // Sites can opt out of skipping via the debugbundle_skip_routine_wp_noise filter.
+        $GLOBALS['debugbundle_wp_test_filters']['debugbundle_skip_routine_wp_noise'] = static fn (): bool => false;
+        try {
+            self::assertFalse($shouldSkip->invoke($bootstrap, '/xmlrpc.php', 404));
+        } finally {
+            unset($GLOBALS['debugbundle_wp_test_filters']['debugbundle_skip_routine_wp_noise']);
+        }
+    }
 }
 
 final class RecordingTransport implements TransportInterface

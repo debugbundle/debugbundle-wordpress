@@ -15,7 +15,8 @@ await build({
   bundle: true,
   format: "iife",
   target: ["es2019"],
-  minify: false,
+  minify: true,
+  treeShaking: true,
   sourcemap: false,
   legalComments: "none",
 });

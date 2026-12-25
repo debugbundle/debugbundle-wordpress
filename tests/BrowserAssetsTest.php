@@ -19,7 +19,8 @@ namespace {
     }
 
     if (!function_exists('wp_register_script')) {
-        function wp_register_script(string $handle, string $src, array $deps, string $version, bool $inFooter): void
+        /** @param bool|array<string, mixed> $inFooter */
+        function wp_register_script(string $handle, string $src, array $deps, string $version, bool|array $inFooter): void
         {
             $GLOBALS['debugbundle_wp_register_script_calls'][] = [$handle, $src, $deps, $version, $inFooter];
         }
@@ -105,7 +106,10 @@ final class BrowserAssetsTest extends TestCase
         $assets->enqueue();
 
         self::assertSame('debugbundle-browser', $GLOBALS['debugbundle_wp_register_script_calls'][0][0] ?? null);
-        self::assertTrue($GLOBALS['debugbundle_wp_register_script_calls'][0][4] ?? false);
+        self::assertSame(
+            ['in_footer' => true, 'strategy' => 'defer'],
+            $GLOBALS['debugbundle_wp_register_script_calls'][0][4] ?? null
+        );
     }
 
     public function testEnqueueKeepsLegacySavedSettingsInFooterWhenFlagIsMissing(): void
@@ -115,7 +119,10 @@ final class BrowserAssetsTest extends TestCase
         $assets = new BrowserAssets(new Settings(), $this->pluginFile);
         $assets->enqueue();
 
-        self::assertTrue($GLOBALS['debugbundle_wp_register_script_calls'][0][4] ?? false);
+        self::assertSame(
+            ['in_footer' => true, 'strategy' => 'defer'],
+            $GLOBALS['debugbundle_wp_register_script_calls'][0][4] ?? null
+        );
     }
 
     public function testEnqueueCanMoveBrowserScriptIntoHeadWhenEnabled(): void
@@ -125,7 +132,10 @@ final class BrowserAssetsTest extends TestCase
         $assets = new BrowserAssets(new Settings(), $this->pluginFile);
         $assets->enqueue();
 
-        self::assertFalse($GLOBALS['debugbundle_wp_register_script_calls'][0][4] ?? true);
+        self::assertSame(
+            ['in_footer' => false, 'strategy' => 'defer'],
+            $GLOBALS['debugbundle_wp_register_script_calls'][0][4] ?? null
+        );
         self::assertSame('before', $GLOBALS['debugbundle_wp_inline_script_calls'][0][2] ?? null);
         self::assertSame('debugbundle-browser', $GLOBALS['debugbundle_wp_enqueue_script_calls'][0][0] ?? null);
     }
