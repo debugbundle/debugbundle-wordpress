@@ -6,6 +6,10 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-25
+
+- Bundle Browser SDK 3.7.2 (with PHP SDK 2.4.2) to fix cross-realm `beforeSend` replacement handling.
+
 ## [2.5.1] - 2026-12-25
 
 - Fix `scripts/browser-asset-config.php` `wp_register_script` stub signature to accept WordPress 6.3+ `bool|array $args` and verify deferred browser script registration.
