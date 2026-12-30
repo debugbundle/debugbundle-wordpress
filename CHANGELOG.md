@@ -6,6 +6,10 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.5.4] - 2026-12-30
+
+- Bundle Browser SDK 3.7.5 and PHP SDK 2.4.4 (Laravel/Symfony 4xx client-error handling and exception-evidence hardening).
+
 ## [2.5.3] - 2026-12-28
 
 - Bundle Browser SDK 3.7.3 (with PHP SDK 2.4.2) to scope browser `/v1/sdk/config` `sessionStorage` cache keys with a non-reversible digest of `projectToken`.

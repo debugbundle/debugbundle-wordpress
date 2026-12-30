@@ -3,7 +3,7 @@ Contributors: owenfar, debugbundle
 Tags: debugging, error-tracking, monitoring, ai, observability
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.5.3
+Stable tag: 2.5.4
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -102,6 +102,9 @@ No. The plugin requires a saved project token before it can forward backend or b
 Yes for normal WordPress sites. The plugin vendors the PHP SDK, bundles the browser SDK, and registers the WordPress REST browser relay for you.
 
 == Changelog ==
+
+= 2.5.4 =
+* Bundle Browser SDK 3.7.5 and PHP SDK 2.4.4 (Laravel/Symfony 4xx client-error handling and exception-evidence hardening).
 
 = 2.5.3 =
 * Bundle Browser SDK 3.7.3 (with PHP SDK 2.4.2) scoping browser sdk/config cache keys with a non-reversible projectToken digest.

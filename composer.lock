@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "11975c3f471ea7859a3430932c2294c2",
+    "content-hash": "0c1707936242c294f24a0aa322e582b3",
     "packages": [
         {
             "name": "debugbundle/sdk-php",
-            "version": "v2.4.2",
+            "version": "v2.4.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/debugbundle/debugbundle-php.git",
-                "reference": "74b7e0c9abdf103a4a8b4284f0ec0d1bfca8b0c7"
+                "reference": "5935ed54e60adf0cc73f862158c032cc639b070e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/debugbundle/debugbundle-php/zipball/74b7e0c9abdf103a4a8b4284f0ec0d1bfca8b0c7",
-                "reference": "74b7e0c9abdf103a4a8b4284f0ec0d1bfca8b0c7",
+                "url": "https://api.github.com/repos/debugbundle/debugbundle-php/zipball/5935ed54e60adf0cc73f862158c032cc639b070e",
+                "reference": "5935ed54e60adf0cc73f862158c032cc639b070e",
                 "shasum": ""
             },
             "require": {
@@ -63,7 +63,7 @@
                 "issues": "https://github.com/debugbundle/debugbundle-php/issues",
                 "source": "https://github.com/debugbundle/debugbundle-php"
             },
-            "time": "2026-12-25T10:11:44+00:00"
+            "time": "2026-12-30T13:17:09+00:00"
         },
         {
             "name": "monolog/monolog",
