@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@debugbundle/sdk-browser':
-        specifier: 3.7.5
-        version: 3.7.5
+        specifier: 3.8.1
+        version: 3.8.1
       esbuild:
         specifier: ^0.25.5
         version: 0.25.12
@@ -20,11 +20,11 @@ packages:
   '@debugbundle/redaction@2.10.0':
     resolution: {integrity: sha512-V5C5qv4QUaa4X4I5lrlRfz0AeUQ9lrn2XaLR2xSi3D38b1mrM757+7x0eT5AXJ7blYR+Nm9zsflyQ0xvQcT4zw==}
 
-  '@debugbundle/sdk-browser@3.7.5':
-    resolution: {integrity: sha512-jyAODhQrQRJpOriQynJXHAVokjnZLTFaUK61svlG07X/YpzJZZPlKPEPyS8553Jiq5BUDJARvf5nOEfKkk9eXw==}
+  '@debugbundle/sdk-browser@3.8.1':
+    resolution: {integrity: sha512-gVwzabc/+mzWKZxDvODeJrxSO396EELoQuN8E0D94s75RJEsQVKFd6NruPNoDij+9qF3PWSX1QMzt9NS0DPvvQ==}
 
-  '@debugbundle/shared-types@3.17.0':
-    resolution: {integrity: sha512-rE4hnFMdJoImL+V6VnpMa5IcuKhUM0h3oI3fF1vW7Ag3wAqrp4hCvKP+PKd+5KkFMiHBUf6ABEze3Kc9ENswfA==}
+  '@debugbundle/shared-types@3.18.0':
+    resolution: {integrity: sha512-RFIF0rjFPat45X/Q4ZrZ5Cy/03AqBy5PoLFY5F5Hj2A9pt81HCg5JFyJ1EOB0qTLy2TceCrOgcQV91rGIR67mw==}
 
   '@esbuild/aix-ppc64@0.25.12':
     resolution: {integrity: sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA==}
@@ -194,12 +194,12 @@ snapshots:
 
   '@debugbundle/redaction@2.10.0': {}
 
-  '@debugbundle/sdk-browser@3.7.5':
+  '@debugbundle/sdk-browser@3.8.1':
     dependencies:
       '@debugbundle/redaction': 2.10.0
-      '@debugbundle/shared-types': 3.17.0
+      '@debugbundle/shared-types': 3.18.0
 
-  '@debugbundle/shared-types@3.17.0':
+  '@debugbundle/shared-types@3.18.0':
     dependencies:
       zod: 4.6.7
 

@@ -6,6 +6,10 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-31
+
+- Bundle Browser SDK 3.8.1 (with PHP SDK 2.4.4) for unload-safe `pagehide`/bfcache/`visibilitychange` analytics session summaries, first-touch referrer and UTM attribution, country normalization, `document.prerendering` deferral, and enhanced automated-browser/crawler bot filtering.
+
 ## [2.5.4] - 2026-12-30
 
 - Bundle Browser SDK 3.7.5 and PHP SDK 2.4.4 (Laravel/Symfony 4xx client-error handling and exception-evidence hardening).
